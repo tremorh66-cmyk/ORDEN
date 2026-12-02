@@ -170,3 +170,554 @@ footer>span, footer>small, .back-top { color: #aaa89f; font: 9px 'Space Mono', m
   .contact-stamp { margin-top: 34px; }
   footer { gap: 16px; }
 }
+
+/* =====================================
+   ORDEN — NEW INTERACTIVE DESIGN
+===================================== */
+
+/* FIXED STICKY HEADER */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 76px;
+  background: rgba(233, 231, 223, .94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: box-shadow .3s ease;
+}
+
+.header .logo {
+  flex-shrink: 0;
+}
+
+.header nav {
+  gap: clamp(12px, 2vw, 28px);
+}
+
+.header nav a {
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+/* SCROLL ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(45px);
+  transition:
+    opacity .8s cubic-bezier(.2,.7,.2,1),
+    transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.portfolio-card:nth-child(2) {
+  transition-delay: .08s;
+}
+
+.portfolio-card:nth-child(3) {
+  transition-delay: .16s;
+}
+
+.merch-card:nth-child(2) {
+  transition-delay: .1s;
+}
+
+.merch-card:nth-child(3) {
+  transition-delay: .2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* PORTFOLIO CAROUSEL */
+
+.works {
+  overflow: hidden;
+}
+
+.works-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 35px;
+}
+
+.works-heading h2 {
+  margin: 60px 0 0;
+}
+
+.carousel-controls {
+  display: flex;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.carousel-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid #777;
+  background: transparent;
+  color: var(--white);
+  font-size: 24px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.carousel-btn:hover:not(:disabled) {
+  background: var(--white);
+  color: var(--black);
+}
+
+.carousel-btn:disabled {
+  opacity: .25;
+  cursor: default;
+}
+
+.carousel-window {
+  width: 100%;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 18px;
+  transition: transform .65s cubic-bezier(.2,.7,.2,1);
+  will-change: transform;
+  touch-action: pan-y;
+}
+
+.portfolio-card {
+  flex: 0 0 calc(50% - 9px);
+  min-width: 0;
+}
+
+.portfolio-image {
+  height: 450px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  transition: filter .4s;
+}
+
+.portfolio-card:hover .portfolio-image {
+  filter: contrast(1.2);
+}
+
+.art {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at center, #444 0%, #171717 70%);
+}
+
+.art span {
+  color: white;
+  font-family: Oswald;
+  font-size: clamp(80px, 13vw, 170px);
+  text-shadow: 0 0 35px #fff5;
+}
+
+.art-one {
+  background:
+    repeating-linear-gradient(45deg, #171717 0 3px, #222 3px 6px);
+}
+
+.art-two {
+  background: #292929;
+}
+
+.art-three {
+  background:
+    radial-gradient(circle, #555 0%, #101010 75%);
+}
+
+.art-four {
+  background:
+    repeating-radial-gradient(circle, #333 0 2px, #111 3px 8px);
+}
+
+.art-five {
+  background: #262321;
+}
+
+.art-six {
+  background:
+    linear-gradient(135deg, #333, #111 60%, #292929);
+}
+
+.portfolio-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 0;
+  border-bottom: 1px solid #555;
+  font: 9px 'Space Mono';
+  color: #aaa;
+}
+
+.portfolio-caption span:last-child {
+  text-align: right;
+}
+
+.carousel-progress {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+  font: 9px 'Space Mono';
+  color: #aaa;
+}
+
+.progress-line {
+  height: 2px;
+  background: #444;
+  flex: 1;
+}
+
+.progress-line span {
+  display: block;
+  width: 16.66%;
+  height: 100%;
+  background: var(--red);
+  transition: width .4s;
+}
+
+/* CALENDAR */
+
+.calendar {
+  background: #d9d7cf;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10%;
+  margin-top: 40px;
+  align-items: center;
+}
+
+.calendar-grid h2 {
+  font-size: clamp(75px, 10vw, 135px);
+}
+
+.calendar-grid p {
+  max-width: 340px;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.calendar-box {
+  padding: 35px;
+  border: 1px solid #999;
+}
+
+.calendar-label {
+  display: block;
+  font: 10px 'Space Mono';
+  margin-bottom: 35px;
+}
+
+.calendar-box label {
+  margin-bottom: 28px;
+}
+
+.calendar-box input,
+.calendar-box select {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 15px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #999;
+  color: var(--black);
+  font: 14px Manrope;
+}
+
+.calendar-submit {
+  display: block;
+  text-align: center;
+  padding: 18px;
+  margin-top: 30px;
+  background: var(--black);
+  color: white;
+  font: 10px 'Space Mono';
+  transition: .3s;
+}
+
+.calendar-submit:hover {
+  background: var(--red);
+}
+
+.calendar-box > small {
+  display: block;
+  font: 8px 'Space Mono';
+  color: #777;
+  margin-top: 18px;
+}
+
+/* MERCH */
+
+.merch {
+  background: var(--black);
+  color: var(--white);
+}
+
+.merch .eyebrow {
+  border-color: #555;
+}
+
+.merch h2 {
+  margin: 65px 0 45px;
+}
+
+.merch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.merch-visual {
+  height: 370px;
+  background: #292925;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.merch-visual img {
+  width: 65%;
+  height: 65%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+
+.merch-visual > span {
+  position: absolute;
+  top: 20px;
+  font: 10px 'Space Mono';
+  letter-spacing: 5px;
+}
+
+.merch-dark {
+  background: #080808;
+}
+
+.merch-red {
+  background: #8c241d;
+}
+
+.merch-red span {
+  font: 180px Oswald;
+  color: #eee;
+  position: static;
+}
+
+.merch-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 0;
+  border-bottom: 1px solid #555;
+}
+
+.merch-caption b {
+  font: 20px Oswald;
+}
+
+.merch-caption span {
+  font: 9px 'Space Mono';
+  color: #999;
+}
+
+/* FAQ */
+
+.faq {
+  background: #e9e7df;
+}
+
+.faq h2 {
+  margin: 65px 0;
+}
+
+.faq-list {
+  border-top: 1px solid #aaa;
+}
+
+.faq-list details {
+  border-bottom: 1px solid #aaa;
+  padding: 25px 0;
+}
+
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  cursor: pointer;
+  list-style: none;
+  font: 500 clamp(15px, 2vw, 23px) Oswald;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary span {
+  color: var(--red);
+  font: 25px Manrope;
+  transition: transform .3s;
+}
+
+.faq-list details[open] summary span {
+  transform: rotate(45deg);
+}
+
+.faq-list details p {
+  max-width: 600px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #666;
+  padding-top: 15px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+  .header nav {
+    gap: 10px;
+  }
+
+  .header nav a {
+    font-size: 8px;
+  }
+
+  .header-btn {
+    font-size: 8px;
+    padding: 12px;
+  }
+}
+
+@media(max-width: 800px) {
+  .header {
+    height: 66px;
+  }
+
+  .header nav {
+    display: none;
+  }
+
+  .header nav.open {
+    display: flex;
+    position: absolute;
+    top: 66px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    padding: 25px;
+    flex-direction: column;
+    gap: 22px;
+    box-shadow: 0 15px 20px #0001;
+  }
+
+  .header nav.open a {
+    font-size: 12px;
+  }
+
+  .carousel-controls {
+    gap: 7px;
+  }
+
+  .carousel-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .portfolio-card {
+    flex-basis: 85%;
+  }
+
+  .portfolio-image {
+    height: 350px;
+  }
+
+  .calendar-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .calendar-box {
+    padding: 22px;
+  }
+
+  .merch-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .merch-visual {
+    height: 250px;
+  }
+
+  .merch-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media(max-width: 480px) {
+  .works-heading {
+    align-items: center;
+  }
+
+  .works-heading h2 {
+    font-size: 65px;
+  }
+
+  .portfolio-card {
+    flex-basis: 100%;
+  }
+
+  .portfolio-image {
+    height: 330px;
+  }
+
+  .carousel-progress {
+    gap: 10px;
+    font-size: 7px;
+  }
+
+  .merch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .merch-card:last-child {
+    grid-column: auto;
+  }
+
+  .merch-visual {
+    height: 330px;
+  }
+
+  .faq-list summary {
+    font-size: 17px;
+  }
+}
