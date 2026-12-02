@@ -1,17 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#11110f">
-  <meta name="description" content="ОРДЕН — тату-студия Даниила Хасанова. Авторские проекты, созданные со смыслом.">
-  <title>ОРДЕН — Tattoo Studio</title>
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="ОРДЕН — тату-студия Даниила Хасанова. Авторские татуировки, сильные истории и честный подход.">
+  <title>ОРДЕН — тату-студия Даниила Хасанова</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="app"></div>
-  <script type="module" src="/src/main.js"></script>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="header" id="top">
+    <a class="brand" href="#top" aria-label="ОРДЕН — на главную">
+      <span class="brand-mark" aria-hidden="true">О</span>
+      <span class="brand-name">ОРДЕН<span>ТАТУ-СТУДИЯ</span></span>
+    </a>
+    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav" aria-label="Главная навигация">
+      <a href="#about">О студии</a><a href="#works">Работы</a><a href="#master">Мастер</a><a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#contact">Записаться <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="red-dot"></span> Москва · тату-студия</p>
+        <h1>ТВОЯ КОЖА.<br><span>ТВОЙ</span> ОРДЕН.</h1>
+        <p class="hero-description">Место, где личные истории становятся частью тебя. Авторские татуировки и люди, которым важно, что они делают.</p>
+        <div class="hero-actions"><a class="button button-red" href="#contact">Обсудить идею <span>↗</span></a><a class="text-link" href="#works">Смотреть работы <span>↓</span></a></div>
+        <div class="hero-note"><span class="note-line"></span><span>Не для всех.<br>Именно поэтому — твоё.</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image" role="img" aria-label="Тату-мастер за работой"></div>
+        <div class="image-shade"></div>
+        <div class="hero-stamp"><span>ИСКУССТВО<br>ОСТАВАТЬСЯ<br>СОБОЙ</span><b>О</b></div>
+        <div class="hero-caption"><span>01 / 04</span><span>ДЕЛАЕМ СО СМЫСЛОМ</span></div>
+        <div class="vertical-label">ORDEN TATTOO — MOSCOW</div>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span> ЛИСТАЙ НИЖЕ</a>
+    </section>
+
+    <section class="ticker" aria-label="Философия студии"><div class="ticker-track"><span>СМЫСЛ В КАЖДОЙ ЛИНИИ</span><i>✳</i><span>ТВОЯ ИСТОРИЯ НАВСЕГДА</span><i>✳</i><span>СМЫСЛ В КАЖДОЙ ЛИНИИ</span><i>✳</i><span>ТВОЯ ИСТОРИЯ НАВСЕГДА</span><i>✳</i></div></section>
+
+    <section class="intro section-pad" id="about">
+      <div class="section-label"><span>01</span> / ФИЛОСОФИЯ</div>
+      <div class="intro-content"><p class="eyebrow">Не просто рисунок</p><h2>ТАТУИРОВКА —<br>ЭТО <span>ВЫБОР.</span></h2><div class="intro-bottom"><p>Мы не переносим картинки с экрана на кожу. Мы слушаем, задаём вопросы и вместе находим образ, который будет твоим — сегодня и через годы.</p><a class="circle-link" href="#master" aria-label="Узнать о мастере">↘</a></div></div>
+      <div class="intro-aside"><span class="asterisk">✳</span><p>Своя стая.<br>Свои правила.<br><b>Твоя история.</b></p></div>
+    </section>
+
+    <section class="works section-pad" id="works">
+      <div class="section-heading"><div><div class="section-label"><span>02</span> / ПОРТФОЛИО</div><h2>СЛЕД <span>ОСТАЁТСЯ.</span></h2></div><p>Каждая работа начинается с разговора.<br>Вот несколько историй, которые уже обрели форму.</p></div>
+      <div class="filters" role="group" aria-label="Фильтр работ"><button class="filter active" data-filter="all">Все работы <sup>06</sup></button><button class="filter" data-filter="graphic">Графика</button><button class="filter" data-filter="black">Blackwork</button><button class="filter" data-filter="fine">Fine line</button></div>
+      <div class="work-grid">
+        <article class="work-card tall" data-category="black"><div class="work-image work-one"></div><div class="work-info"><span>BLACKWORK · 2025</span><b>Тихая сила <i>↗</i></b></div></article>
+        <article class="work-card" data-category="graphic"><div class="work-image work-two"></div><div class="work-info"><span>ГРАФИКА · 2025</span><b>Новый миф <i>↗</i></b></div></article>
+        <article class="work-card offset" data-category="fine"><div class="work-image work-three"></div><div class="work-info"><span>FINE LINE · 2024</span><b>Личная орбита <i>↗</i></b></div></article>
+        <article class="work-card" data-category="black"><div class="work-image work-four"></div><div class="work-info"><span>BLACKWORK · 2024</span><b>Своя территория <i>↗</i></b></div></article>
+        <article class="work-card" data-category="fine"><div class="work-image work-five"></div><div class="work-info"><span>FINE LINE · 2024</span><b>Точка опоры <i>↗</i></b></div></article>
+        <article class="work-card offset" data-category="graphic"><div class="work-image work-six"></div><div class="work-info"><span>ГРАФИКА · 2024</span><b>Память тела <i>↗</i></b></div></article>
+      </div>
+      <p class="works-footnote"><span class="red-dot"></span> Все эскизы создаются индивидуально. Повторить один в один — не наша история.</p>
+    </section>
+
+    <section class="master" id="master">
+      <div class="master-photo" role="img" aria-label="Портрет тату-мастера"></div><div class="master-grain"></div>
+      <div class="master-content"><div class="section-label"><span>03</span> / ВОЖАК СТАИ</div><p class="master-kicker">Основатель и мастер</p><h2>ДАНИИЛ<br><span>ХАСАНОВ</span></h2><p class="master-text">«Я не хочу, чтобы у тебя была просто красивая татуировка. Хочу, чтобы ты смотрел на неё и каждый раз вспоминал, почему она здесь».</p><div class="master-signature">Даниил Хасанов <span>✳</span></div><a class="text-link light-link" href="#contact">Поговорить с мастером <span>↗</span></a></div>
+      <div class="master-index">D. KHASANOV — FOUNDER / TATTOO ARTIST</div>
+    </section>
+
+    <section class="process section-pad"><div class="section-heading"><div><div class="section-label"><span>04</span> / КАК ЭТО РАБОТАЕТ</div><h2>ОТ ИДЕИ<br>ДО <span>ТЕБЯ.</span></h2></div><p>Без спешки и сюрпризов.<br>Ты будешь знать каждый следующий шаг.</p></div><div class="steps"><article><span>01</span><h3>ЗНАКОМСТВО</h3><p>Расскажи, что задумал. Обсудим идею, место и размер — онлайн или за чашкой кофе.</p><b>↗</b></article><article><span>02</span><h3>ЭСКИЗ</h3><p>Даниил подготовит уникальный эскиз. Вместе доведём его до того самого «да».</p><b>↗</b></article><article><span>03</span><h3>СЕАНС</h3><p>Комфортная студия, стерильность по стандартам и всё внимание — только тебе.</p><b>↗</b></article><article><span>04</span><h3>ЗАЖИВЛЕНИЕ</h3><p>Останемся на связи: дадим понятную инструкцию и поможем с уходом.</p><b>✳</b></article></div></section>
+
+    <section class="quote"><span class="quote-mark">“</span><blockquote>НЕСИ СВОЮ ИСТОРИЮ<br><span>С ГОРДОСТЬЮ.</span></blockquote><p>ОРДЕН · 2025</p></section>
+
+    <section class="faq section-pad" id="faq"><div class="section-heading"><div><div class="section-label"><span>05</span> / ЕСТЬ ВОПРОСЫ?</div><h2>ЧЕСТНО<br><span>ОТВЕЧАЕМ.</span></h2></div><p>Если не нашёл ответ — напиши.<br>Никаких глупых вопросов.</p></div><div class="faq-list"><details><summary>Сколько стоит татуировка?<span>+</span></summary><p>Стоимость зависит от размера, места и сложности работы. После обсуждения идеи Даниил сориентирует по цене и времени — никаких скрытых доплат.</p></details><details><summary>Можно прийти со своим эскизом?<span>+</span></summary><p>Конечно. Референсы помогают понять направление. Мастер адаптирует идею под тебя и сделает оригинальный эскиз — точные копии чужих работ мы не делаем.</p></details><details><summary>Как записаться на консультацию?<span>+</span></summary><p>Оставь заявку ниже или напиши нам в Telegram. Расскажи пару слов об идее — мы свяжемся и подберём удобное время.</p></details><details><summary>Это безопасно?<span>+</span></summary><p>Да. Одноразовые расходники, стерильные инструменты и чистое рабочее место — обязательная часть каждого сеанса.</p></details></div></section>
+
+    <section class="contact section-pad" id="contact"><div class="contact-left"><div class="section-label"><span>06</span> / ТВОЙ ХОД</div><h2>ЕСТЬ<br><span>ИДЕЯ?</span></h2><p>Расскажи нам о ней.<br>Начнём с простого разговора.</p><div class="contact-details"><a href="https://t.me/" target="_blank" rel="noreferrer">TELEGRAM <span>↗</span></a><a href="https://instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM <span>↗</span></a><p>МОСКВА · АДРЕС ПО ЗАПИСИ</p></div></div><form class="booking-form" id="booking-form"><label>КАК ТЕБЯ ЗОВУТ<input type="text" name="name" placeholder="Имя" required></label><label>КУДА ОТВЕТИТЬ<input type="text" name="contact" placeholder="Telegram или телефон" required></label><label>РАССКАЖИ О ИДЕЕ<textarea name="idea" rows="3" placeholder="Место, размер, что хочется передать..."></textarea></label><button class="button button-red" type="submit">Отправить заявку <span>↗</span></button><p class="form-note" id="form-message">Нажимая кнопку, ты соглашаешься на связь по указанным контактам.</p></form></section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#top"><span class="brand-mark">О</span><span class="brand-name">ОРДЕН<span>ТАТУ-СТУДИЯ</span></span></a><span>© ОРДЕН, 2025</span><a href="#top">НАВЕРХ ↑</a><span>СДЕЛАНО С УВАЖЕНИЕМ К КОЖЕ</span></footer>
+  <script src="app.js"></script>
 </body>
 </html>
